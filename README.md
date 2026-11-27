@@ -8,7 +8,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 | 페이지 | 파일 | 상태 |
 | --- | --- | --- |
 | 메인 | `index.html` | ✅ 완료 |
-| 회사 소개 | `about.html` | ⬜ 예정 |
+| 회사 소개 | `about.html` | ✅ 완료 |
 | 제품 소개 | `products.html` | ⬜ 예정 |
 | 문의하기 | `contact.html` | ⬜ 예정 |
 
@@ -17,6 +17,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 ```
 .
 ├── index.html      # 메인 페이지
+├── about.html      # 회사 소개
 ├── css/
 │   └── style.css   # 공통 스타일 (색상 변수, 레이아웃, 반응형)
 └── js/
@@ -37,7 +38,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 ## 진행 로그
 
 - [x] Day 1: 프로젝트 세팅, 공통 스타일, 메인 페이지
-- [ ] Day 2: 회사 소개 페이지
+- [x] Day 2: 회사 소개 페이지 (스토리, 핵심 가치, 연혁, 쇼룸 안내)
 - [ ] Day 3: 제품 소개 페이지
 - [ ] Day 4: 문의하기 페이지 (폼 + 유효성 검사)
 - [ ] Day 5: GitHub Pages 배포
