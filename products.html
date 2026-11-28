@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>제품 | SEDIO</title>
-  <meta name="description" content="SEDIO의 메쉬, 쿠션, 회의용 사무 의자 라인업과 스펙을 비교해 보세요.">
+  <meta name="description" content="관공서와 학교에 납품하는 SEDIO 의자 라인업과 스펙, 나라장터 구매 정보를 확인하세요.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <!-- 저장된 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -36,8 +40,8 @@
     <section class="page-hero">
       <div class="container reveal">
         <span class="eyebrow">PRODUCTS</span>
-        <h1>일하는 방식에 맞는<br>의자를 고르세요</h1>
-        <p>오래 집중하는 자리부터 짧게 머무는 회의실까지, 공간과 쓰임새에 맞춰 설계했습니다.</p>
+        <h1>기관의 공간에 맞는<br>의자를 고르세요</h1>
+        <p>민원실과 교무실부터 도서관, 회의실까지. 모든 제품은 조달청 나라장터에서 구매할 수 있습니다.</p>
       </div>
     </section>
 
@@ -108,6 +112,18 @@
                 <td>5년</td>
               </tr>
               <tr>
+                <th scope="row">추천 공간</th>
+                <td>민원실, 관리자 사무실</td>
+                <td>행정 사무실, 교무실</td>
+                <td>도서관, 컴퓨터실</td>
+              </tr>
+              <tr>
+                <th scope="row">나라장터 구매</th>
+                <td>가능 (MAS)</td>
+                <td>가능 (MAS)</td>
+                <td>가능</td>
+              </tr>
+              <tr>
                 <th scope="row">가격</th>
                 <td>890,000원~</td>
                 <td>540,000원~</td>
@@ -123,9 +139,9 @@
     <section class="section">
       <div class="container">
         <div class="cta reveal">
-          <h2>어떤 의자가 맞을지 고민되시나요?</h2>
-          <p>체형과 사용 환경을 알려주시면 맞는 모델을 추천해 드립니다.</p>
-          <a href="contact.html" class="btn btn-primary">상담 신청하기</a>
+          <h2>기관에 맞는 모델이 고민되시나요?</h2>
+          <p>공간과 인원, 예산을 알려주시면 모델 제안과 견적서, 규격서를 보내드립니다.</p>
+          <a href="contact.html" class="btn btn-primary">기관 견적 문의</a>
         </div>
       </div>
     </section>
@@ -143,8 +159,8 @@
       <div class="footer-top">
         <div>
           <a href="index.html" class="logo">SEDIO</a>
-          <p>서울특별시 성동구 성수이로 00, SEDIO 쇼룸</p>
-          <p>Tel. 02-000-0000 · hello@sedio.example</p>
+          <p>전북특별자치도 전주시 덕진구 팔복로 00, SEDIO 본사·공장</p>
+          <p>Tel. 063-000-0000 · hello@sedio.example</p>
         </div>
         <ul class="footer-links">
           <li><a href="about.html">회사 소개</a></li>

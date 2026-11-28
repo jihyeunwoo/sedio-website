@@ -23,20 +23,22 @@
   --gutter: 24px;
   --radius: 20px;
   --header-h: 72px;
+
+  color-scheme: light; /* 스크롤바, 폼 요소도 라이트로 */
 }
 
-/* 다크 모드: 시스템 설정을 따름 */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #151413;
-    --color-surface: #1e1d1b;
-    --color-surface-alt: #262421;
-    --color-text: #f2efe9;
-    --color-text-muted: #a59f95;
-    --color-border: #34312d;
-    --color-accent: #7fb8a6;
-    --color-accent-contrast: #10201b;
-  }
+/* 다크 모드: 전환 버튼을 누르면 <html data-theme="dark">가 붙음 */
+:root[data-theme="dark"] {
+  --color-bg: #151413;
+  --color-surface: #1e1d1b;
+  --color-surface-alt: #262421;
+  --color-text: #f2efe9;
+  --color-text-muted: #a59f95;
+  --color-border: #34312d;
+  --color-accent: #7fb8a6;
+  --color-accent-contrast: #10201b;
+
+  color-scheme: dark;
 }
 
 /* ---------- 기본 초기화 ---------- */
@@ -497,6 +499,75 @@ p {
   font-size: 15px;
 }
 
+/* ---------- 납품 분야 카드 ---------- */
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.sector-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.sector-count {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-accent);
+  margin-bottom: 20px;
+}
+
+.sector-card h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.sector-card p {
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+/* ---------- 납품 절차 (번호는 CSS counter로 자동 생성) ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  padding: 28px 24px;
+  border-top: 2px solid var(--color-text);
+}
+
+.steps li::before {
+  content: "STEP " counter(step, decimal-leading-zero);
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+.steps h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.steps p {
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
 /* ---------- 연혁 타임라인 ---------- */
 .timeline {
   list-style: none;
@@ -750,6 +821,82 @@ button.product-card {
   border-bottom: 0;
 }
 
+/* ---------- 라이트/다크 전환 버튼 (화면 오른쪽 아래 고정) ---------- */
+.theme-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 200;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08) rotate(-12deg);
+}
+
+/* 라이트일 땐 달(→다크로), 다크일 땐 해(→라이트로) 아이콘 표시 */
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ---------- 사진 박스 ----------
+   .photo가 붙은 박스는 여백 없이 사진으로 꽉 채움
+   (object-fit: cover → 비율이 달라도 찌그러지지 않고 잘라서 채움) */
+.photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-visual.photo {
+  aspect-ratio: 4 / 5;
+}
+
+.product-thumb.photo {
+  aspect-ratio: 1 / 1;
+}
+
+.product-thumb.photo img {
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-thumb.photo img {
+  transform: scale(1.05);
+}
+
+/* 모달 왼쪽 사진: 오른쪽 글 높이에 맞춰 꽉 채움 */
+.modal-visual.photo {
+  position: relative;
+}
+
+.modal-visual.photo img {
+  position: absolute;
+  inset: 0;
+}
+
 /* ---------- 스크롤 등장 애니메이션 ---------- */
 .reveal {
   opacity: 0;
@@ -791,6 +938,11 @@ button.product-card {
 
   .value-grid {
     grid-template-columns: 1fr;
+  }
+
+  .sector-grid,
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .modal-body {
@@ -883,5 +1035,17 @@ button.product-card {
 
   .modal-content {
     padding: 28px 24px;
+  }
+
+  .sector-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-toggle {
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
   }
 }

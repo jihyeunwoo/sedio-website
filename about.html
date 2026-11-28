@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>회사 소개 | SEDIO</title>
-  <meta name="description" content="2014년 성수동 작은 공방에서 시작한 사무용 의자 브랜드 SEDIO의 이야기입니다.">
+  <meta name="description" content="2014년 전주의 작은 공방에서 시작해 전국 관공서와 학교에 의자를 납품하는 SEDIO의 이야기입니다.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <!-- 저장된 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -36,30 +40,24 @@
     <section class="page-hero">
       <div class="container reveal">
         <span class="eyebrow">ABOUT SEDIO</span>
-        <h1>우리는 앉아 있는<br>시간을 연구합니다</h1>
-        <p>직장인은 하루 평균 8시간 넘게 앉아 있습니다. SEDIO는 그 시간이 몸에 남기는 흔적을 줄이기 위해 의자를 만듭니다.</p>
+        <h1>공무원도, 선생님도, 학생도<br>오래 앉아 있습니다</h1>
+        <p>민원실에서, 교무실에서, 도서관에서 하루를 보내는 사람들을 위해 SEDIO는 튼튼하고 몸에 맞는 의자를 만듭니다.</p>
       </div>
     </section>
 
     <!-- 브랜드 스토리 -->
     <section class="section">
       <div class="container split">
-        <div class="split-visual reveal" aria-hidden="true">
-          <!-- 임시 일러스트: 공방 작업대 (나중에 실제 사진으로 교체) -->
-          <svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 110h200M40 110v56M200 110v56"/>
-            <rect x="70" y="40" width="56" height="62" rx="14"/>
-            <path d="M150 102V60l30-30 14 14-30 30"/>
-            <circle cx="186" cy="38" r="6"/>
-          </svg>
+        <div class="split-visual photo reveal">
+          <img src="images/workshop.jpg" alt="공방에서 나무 부품을 다듬고 있는 장인" width="1200" height="800" loading="lazy">
         </div>
 
         <div class="split-text reveal">
           <span class="eyebrow">OUR STORY</span>
-          <h2>성수동의 작은 공방에서<br>시작했습니다</h2>
-          <p>2014년, 디자이너 둘과 목수 한 명이 "오래 앉아도 아프지 않은 의자"를 만들어 보자며 성수동의 20평 공방에 모였습니다.</p>
-          <p>첫 해에는 100개 남짓한 의자를 손으로 만들었습니다. 사용자 한 명 한 명의 이야기를 들으며 등받이 곡선을 수십 번 고쳤고, 그 과정이 지금 SEDIO의 설계 방식이 되었습니다.</p>
-          <p>지금은 경기도 이천의 자체 공장에서 연간 2만 개의 의자를 생산하지만, 모든 신제품은 여전히 성수동 연구소에서 시작합니다.</p>
+          <h2>전주의 작은 공방에서<br>시작했습니다</h2>
+          <p>2014년, 디자이너 둘과 목수 한 명이 "오래 앉아도 아프지 않은 의자"를 만들어 보자며 전주의 20평 공방에 모였습니다.</p>
+          <p>첫 납품처는 공방 근처의 한 주민센터였습니다. 민원 창구 직원들이 몇 달 동안 써 본 뒤 들려준 이야기로 등받이 곡선을 수십 번 고쳤고, 그 과정이 지금 SEDIO의 설계 방식이 되었습니다.</p>
+          <p>지금은 전주 팔복동의 자체 공장에서 연간 2만 개의 의자를 생산해 전국의 관공서와 학교로 보냅니다. 공방이 있던 자리는 연구소가 되어, 모든 신제품은 여전히 그곳에서 시작합니다.</p>
         </div>
       </div>
     </section>
@@ -81,7 +79,7 @@
           <article class="value-card reveal">
             <span class="num">02</span>
             <h3>오래 쓰도록 만듭니다</h3>
-            <p>부품 단위로 교체할 수 있게 설계해 의자 전체를 버리지 않아도 됩니다. 프레임은 10년 동안 무상으로 보증합니다.</p>
+            <p>공공 예산으로 산 의자는 오래 써야 합니다. 부품 단위로 교체할 수 있게 설계했고, 프레임은 10년 동안 무상으로 보증합니다.</p>
           </article>
           <article class="value-card reveal">
             <span class="num">03</span>
@@ -103,36 +101,36 @@
           <li class="reveal">
             <span class="year">2014</span>
             <div>
-              <h3>성수동 공방 설립</h3>
+              <h3>전주 공방 설립</h3>
               <p>첫 번째 의자 'No.1'을 수작업으로 100개 제작했습니다.</p>
             </div>
           </li>
           <li class="reveal">
             <span class="year">2017</span>
             <div>
-              <h3>SEDIO Air 출시</h3>
-              <p>전면 메쉬 의자로 첫 해 1만 개 판매를 기록했습니다.</p>
+              <h3>조달청 나라장터 등록, SEDIO Air 출시</h3>
+              <p>직접생산 확인을 받고 종합쇼핑몰에 등록했습니다. 첫 해 전북 지역 학교 80여 곳에 납품했습니다.</p>
             </div>
           </li>
           <li class="reveal">
             <span class="year">2019</span>
             <div>
-              <h3>이천 자체 공장 준공</h3>
+              <h3>전주 팔복동 자체 공장 준공</h3>
               <p>생산 전 과정을 직접 관리할 수 있는 체계를 갖췄습니다.</p>
             </div>
           </li>
           <li class="reveal">
             <span class="year">2022</span>
             <div>
-              <h3>SEDIO Pro 출시, 디자인 어워드 수상</h3>
-              <p>플래그십 모델로 국내외 디자인 어워드에서 수상했습니다.</p>
+              <h3>SEDIO Pro 출시, 다수공급자계약(MAS) 체결</h3>
+              <p>전국 공공기관이 경쟁 없이 바로 구매할 수 있는 계약 품목이 되었습니다.</p>
             </div>
           </li>
           <li class="reveal">
             <span class="year">2025</span>
             <div>
-              <h3>누적 판매 12만 개 돌파</h3>
-              <p>국내 500여 개 기업의 사무실에 SEDIO 의자가 놓여 있습니다.</p>
+              <h3>납품처 1,200곳 돌파</h3>
+              <p>전국의 관공서, 학교, 공공기관에 누적 12만 개의 의자를 납품했습니다.</p>
             </div>
           </li>
         </ol>
@@ -148,7 +146,7 @@
           <dl class="info-list">
             <div>
               <dt>주소</dt>
-              <dd>서울특별시 성동구 성수이로 00, SEDIO 쇼룸</dd>
+              <dd>전북특별자치도 전주시 덕진구 팔복로 00, SEDIO 본사·공장</dd>
             </div>
             <div>
               <dt>운영 시간</dt>
@@ -156,7 +154,7 @@
             </div>
             <div>
               <dt>연락처</dt>
-              <dd>02-000-0000 · hello@sedio.example</dd>
+              <dd>063-000-0000 · hello@sedio.example</dd>
             </div>
           </dl>
           <a href="contact.html" class="btn btn-primary">방문 예약하기</a>
@@ -178,8 +176,8 @@
       <div class="footer-top">
         <div>
           <a href="index.html" class="logo">SEDIO</a>
-          <p>서울특별시 성동구 성수이로 00, SEDIO 쇼룸</p>
-          <p>Tel. 02-000-0000 · hello@sedio.example</p>
+          <p>전북특별자치도 전주시 덕진구 팔복로 00, SEDIO 본사·공장</p>
+          <p>Tel. 063-000-0000 · hello@sedio.example</p>
         </div>
         <ul class="footer-links">
           <li><a href="about.html">회사 소개</a></li>

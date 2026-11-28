@@ -19,6 +19,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 ├── index.html      # 메인 페이지
 ├── about.html      # 회사 소개
 ├── products.html   # 제품 소개
+├── images/         # 사진 (출처는 아래 '사진 출처' 참고)
 ├── css/
 │   └── style.css   # 공통 스타일 (색상 변수, 레이아웃, 반응형)
 └── js/
@@ -32,6 +33,22 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 - 벤토 그리드로 제품 특징 소개
 - 스크롤 등장 애니메이션 (움직임 줄이기 설정 존중)
 - 다크 모드, 모바일 반응형 지원
+
+## 사진 출처
+
+모든 사진은 [Unsplash](https://unsplash.com)의 무료 사진입니다. [Unsplash 라이선스](https://unsplash.com/license)에 따라 상업적 용도를 포함해 무료로 사용할 수 있습니다.
+SEDIO는 가상의 브랜드이며, 사진 속 의자는 실제 SEDIO 제품이 아닙니다.
+
+| 파일 | 사용 위치 | 원본 |
+| --- | --- | --- |
+| `images/hero.jpg` | 메인 첫 화면 | [unsplash.com/photos/TIOGOV5ZQzA](https://unsplash.com/photos/TIOGOV5ZQzA) |
+| `images/pro.jpg` | SEDIO Pro | [unsplash.com/photos/7mfNpV5eJH0](https://unsplash.com/photos/7mfNpV5eJH0) |
+| `images/air.jpg` | SEDIO Air | [unsplash.com/photos/144LTaRYmo8](https://unsplash.com/photos/144LTaRYmo8) |
+| `images/lite.jpg` | SEDIO Lite | [unsplash.com/photos/3d4sSUChunA](https://unsplash.com/photos/3d4sSUChunA) |
+| `images/executive.jpg` | SEDIO Executive | [unsplash.com/photos/Pvse_0mSm6Y](https://unsplash.com/photos/Pvse_0mSm6Y) |
+| `images/meet.jpg` | SEDIO Meet | [unsplash.com/photos/3neSwyntbQ8](https://unsplash.com/photos/3neSwyntbQ8) |
+| `images/stool.jpg` | SEDIO Perch | [unsplash.com/photos/82RA0IXM7LM](https://unsplash.com/photos/82RA0IXM7LM) |
+| `images/workshop.jpg` | 회사 소개 스토리 | [unsplash.com/photos/96-ZnaO4NfI](https://unsplash.com/photos/96-ZnaO4NfI) |
 
 ## 로컬에서 보기
 
