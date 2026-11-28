@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>기관 견적 문의 | SEDIO</title>
-  <meta name="description" content="관공서, 학교, 공공기관 의자 납품 견적을 문의하세요. 영업일 기준 1일 이내에 견적서와 규격서를 보내드립니다.">
+  <title>문의하기 | SEDIO</title>
+  <meta name="description" content="기관 견적 문의, 공장 견학·방문 예약, 샘플 체험 신청, A/S 접수를 한 곳에서 할 수 있습니다.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
   <!-- 저장된 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
@@ -40,19 +40,43 @@
     <section class="page-hero">
       <div class="container reveal">
         <span class="eyebrow">CONTACT</span>
-        <h1>기관 견적 문의</h1>
-        <p>아래 내용을 남겨주시면 영업일 기준 1일 이내에 담당자가 견적서와 제품 규격서를 보내드립니다.</p>
+        <h1>무엇을 도와드릴까요?</h1>
+        <p>견적 문의, 공장 견학·방문 예약, 샘플 체험, A/S까지 한 곳에서 접수합니다. 영업일 기준 1일 이내에 담당자가 연락드립니다.</p>
       </div>
     </section>
 
     <section class="section" style="padding-top: 0">
       <div class="container contact-layout">
 
-        <!-- 견적 문의 폼 -->
+        <!-- 문의 폼 -->
         <div>
-          <form class="form" id="quote-form" novalidate>
+          <form class="form" id="contact-form" novalidate>
             <!-- novalidate: 브라우저 기본 말풍선 대신 직접 만든 오류 메시지를 보여주기 위해 -->
 
+            <!-- 1. 문의 유형: 고르는 값에 따라 아래 '유형별 항목'이 바뀜 -->
+            <fieldset>
+              <legend>문의 유형</legend>
+              <div class="type-tabs" role="radiogroup" aria-label="문의 유형">
+                <label class="type-tab">
+                  <input type="radio" name="inquiryType" value="quote" checked>
+                  <span><strong>견적 문의</strong><small>구매 수량·예산 상담</small></span>
+                </label>
+                <label class="type-tab">
+                  <input type="radio" name="inquiryType" value="visit">
+                  <span><strong>방문 예약</strong><small>쇼룸·공장 견학</small></span>
+                </label>
+                <label class="type-tab">
+                  <input type="radio" name="inquiryType" value="sample">
+                  <span><strong>샘플 체험</strong><small>최대 2주 무상</small></span>
+                </label>
+                <label class="type-tab">
+                  <input type="radio" name="inquiryType" value="as">
+                  <span><strong>A/S 접수</strong><small>수리·부품 교체</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- 2. 공통: 기관 정보 -->
             <fieldset>
               <legend>기관 정보</legend>
               <div class="form-grid">
@@ -83,7 +107,6 @@
                 <div class="field">
                   <label for="dept">부서 / 직위</label>
                   <input type="text" id="dept" name="dept" placeholder="예: 행정지원과 주무관" maxlength="40">
-                  <p class="error-msg" data-error-for="dept"></p>
                 </div>
 
                 <div class="field">
@@ -95,13 +118,14 @@
 
                 <div class="field">
                   <label for="email">이메일<span class="required" aria-hidden="true">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="견적서를 받을 주소" required autocomplete="email">
+                  <input type="email" id="email" name="email" placeholder="답변을 받을 주소" required autocomplete="email">
                   <p class="error-msg" data-error-for="email"></p>
                 </div>
               </div>
             </fieldset>
 
-            <fieldset>
+            <!-- 3-1. 견적 문의 -->
+            <fieldset data-type="quote">
               <legend>구매 계획</legend>
               <div class="form-grid">
                 <div class="field full">
@@ -146,16 +170,132 @@
                     <label class="chip"><input type="checkbox" name="docs" value="견적서" checked><span>견적서</span></label>
                     <label class="chip"><input type="checkbox" name="docs" value="제품 규격서"><span>규격서</span></label>
                     <label class="chip"><input type="checkbox" name="docs" value="인증서 사본"><span>인증서</span></label>
-                    <label class="chip"><input type="checkbox" name="docs" value="샘플 체험"><span>샘플 체험</span></label>
                   </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3-2. 방문 예약 -->
+            <fieldset data-type="visit" hidden disabled>
+              <legend>방문 정보</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="visitDate">방문 희망일<span class="required" aria-hidden="true">*</span></label>
+                  <input type="date" id="visitDate" name="visitDate" required>
+                  <p class="hint">화–일 11:00–19:00 운영, 월요일 휴무</p>
+                  <p class="error-msg" data-error-for="visitDate"></p>
+                </div>
+
+                <div class="field">
+                  <label for="visitTime">방문 시간<span class="required" aria-hidden="true">*</span></label>
+                  <select id="visitTime" name="visitTime" required>
+                    <option value="">시간을 선택해 주세요</option>
+                    <option value="11:00">11:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="17:00">17:00</option>
+                  </select>
+                  <p class="error-msg" data-error-for="visitTime"></p>
+                </div>
+
+                <div class="field">
+                  <label for="visitors">방문 인원<span class="required" aria-hidden="true">*</span></label>
+                  <input type="number" id="visitors" name="visitors" min="1" max="30" step="1" placeholder="예: 3" required inputmode="numeric">
+                  <p class="error-msg" data-error-for="visitors"></p>
                 </div>
 
                 <div class="field full">
-                  <label for="message">문의 내용</label>
-                  <textarea id="message" name="message" maxlength="1000"
-                            placeholder="설치 장소, 예산, 기존 의자 수거 필요 여부 등을 적어주시면 더 정확한 견적을 드릴 수 있습니다."></textarea>
-                  <p class="hint char-count" id="char-count" aria-live="polite">0 / 1000</p>
+                  <span class="field-label" id="purpose-label">방문 목적 <span class="hint">(여러 개 선택 가능)</span></span>
+                  <div class="chip-group" role="group" aria-labelledby="purpose-label">
+                    <label class="chip"><input type="checkbox" name="visitPurpose" value="쇼룸 제품 체험" checked><span>쇼룸 제품 체험</span></label>
+                    <label class="chip"><input type="checkbox" name="visitPurpose" value="공장 견학"><span>공장 견학</span></label>
+                    <label class="chip"><input type="checkbox" name="visitPurpose" value="납품 상담"><span>납품 상담</span></label>
+                  </div>
                 </div>
+              </div>
+            </fieldset>
+
+            <!-- 3-3. 샘플 체험 -->
+            <fieldset data-type="sample" hidden disabled>
+              <legend>샘플 정보</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sampleProduct">체험할 제품<span class="required" aria-hidden="true">*</span></label>
+                  <select id="sampleProduct" name="sampleProduct" required>
+                    <option value="">제품을 선택해 주세요</option>
+                    <option value="pro">SEDIO Pro</option>
+                    <option value="air">SEDIO Air</option>
+                    <option value="lite">SEDIO Lite</option>
+                    <option value="executive">SEDIO Executive</option>
+                    <option value="meet">SEDIO Meet</option>
+                    <option value="stool">SEDIO Perch</option>
+                  </select>
+                  <p class="error-msg" data-error-for="sampleProduct"></p>
+                </div>
+
+                <div class="field">
+                  <label for="samplePeriod">체험 기간</label>
+                  <select id="samplePeriod" name="samplePeriod">
+                    <option value="1주">1주</option>
+                    <option value="2주" selected>2주 (최대)</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="sampleAddress">받으실 주소<span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="sampleAddress" name="sampleAddress" placeholder="기관 주소와 부서, 층/호수까지 적어주세요" required maxlength="100" autocomplete="street-address">
+                  <p class="error-msg" data-error-for="sampleAddress"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3-4. A/S 접수 -->
+            <fieldset data-type="as" hidden disabled>
+              <legend>A/S 정보</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="asProduct">제품<span class="required" aria-hidden="true">*</span></label>
+                  <select id="asProduct" name="asProduct" required>
+                    <option value="">제품을 선택해 주세요</option>
+                    <option value="pro">SEDIO Pro</option>
+                    <option value="air">SEDIO Air</option>
+                    <option value="lite">SEDIO Lite</option>
+                    <option value="executive">SEDIO Executive</option>
+                    <option value="meet">SEDIO Meet</option>
+                    <option value="stool">SEDIO Perch</option>
+                    <option value="unknown">잘 모르겠어요</option>
+                  </select>
+                  <p class="error-msg" data-error-for="asProduct"></p>
+                </div>
+
+                <div class="field">
+                  <label for="asCount">수리가 필요한 수량<span class="required" aria-hidden="true">*</span></label>
+                  <input type="number" id="asCount" name="asCount" min="1" max="1000" step="1" value="1" required inputmode="numeric">
+                  <p class="error-msg" data-error-for="asCount"></p>
+                </div>
+
+                <div class="field full">
+                  <span class="field-label" id="symptom-label">증상<span class="required" aria-hidden="true">*</span> <span class="hint">(여러 개 선택 가능)</span></span>
+                  <div class="chip-group" role="group" aria-labelledby="symptom-label">
+                    <label class="chip"><input type="checkbox" name="symptoms" value="높이 조절 안 됨"><span>높이 조절 안 됨</span></label>
+                    <label class="chip"><input type="checkbox" name="symptoms" value="바퀴 파손"><span>바퀴 파손</span></label>
+                    <label class="chip"><input type="checkbox" name="symptoms" value="팔걸이 흔들림"><span>팔걸이 흔들림</span></label>
+                    <label class="chip"><input type="checkbox" name="symptoms" value="등받이·틸팅 이상"><span>등받이·틸팅 이상</span></label>
+                    <label class="chip"><input type="checkbox" name="symptoms" value="메쉬·쿠션 손상"><span>메쉬·쿠션 손상</span></label>
+                    <label class="chip"><input type="checkbox" name="symptoms" value="기타"><span>기타</span></label>
+                  </div>
+                  <p class="error-msg" data-error-for="symptoms"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 4. 공통: 추가 내용 -->
+            <fieldset>
+              <legend>추가 내용</legend>
+              <div class="field">
+                <label for="message" class="visually-hidden">추가 내용</label>
+                <textarea id="message" name="message" maxlength="1000"></textarea>
+                <p class="hint char-count" id="char-count" aria-live="polite">0 / 1000</p>
               </div>
             </fieldset>
 
@@ -167,16 +307,16 @@
               <details>
                 <summary>자세히 보기</summary>
                 <ul>
-                  <li>수집 항목: 기관명, 담당자명, 부서/직위, 연락처, 이메일</li>
-                  <li>이용 목적: 견적 회신 및 납품 상담</li>
+                  <li>수집 항목: 기관명, 담당자명, 부서/직위, 연락처, 이메일, (샘플 체험 시) 배송 주소</li>
+                  <li>이용 목적: 견적 회신, 방문 예약, 샘플 배송, A/S 처리</li>
                   <li>보유 기간: 상담 종료 후 1년 (관련 법령에 따라 보관이 필요한 경우 해당 기간)</li>
-                  <li>동의를 거부할 수 있으나, 거부 시 견적 문의를 접수할 수 없습니다.</li>
+                  <li>동의를 거부할 수 있으나, 거부 시 문의를 접수할 수 없습니다.</li>
                 </ul>
               </details>
               <p class="error-msg" data-error-for="agree"></p>
             </div>
 
-            <button type="submit" class="btn btn-primary">견적 문의 보내기</button>
+            <button type="submit" class="btn btn-primary" id="submit-button">견적 문의 보내기</button>
           </form>
 
           <!-- 접수 완료 시 폼 대신 보여줄 화면 -->
@@ -184,10 +324,10 @@
             <div class="check" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
             </div>
-            <h2>문의가 접수되었습니다</h2>
+            <h2 id="success-title">문의가 접수되었습니다</h2>
             <p id="success-detail"></p>
-            <p>영업일 기준 1일 이내에 입력하신 이메일로 견적서를 보내드립니다.</p>
-            <p style="margin-top: 32px"><a href="products.html" class="btn btn-outline">제품 더 둘러보기</a></p>
+            <p id="success-next"></p>
+            <p style="margin-top: 32px"><a href="contact.html" class="btn btn-outline">다른 문의하기</a></p>
           </div>
         </div>
 
@@ -204,9 +344,9 @@
             <p>도면이나 공문 파일은 이메일로 보내주세요.</p>
           </div>
           <div class="aside-card">
-            <h2>본사·공장</h2>
+            <h2>쇼룸·공장</h2>
             <p>전북특별자치도 전주시 덕진구 팔복로 00</p>
-            <p>공장 견학과 샘플 체험은 사전 예약제로 운영합니다.</p>
+            <p>화–일 11:00 – 19:00 (월요일 휴무)<br>견학은 위 '방문 예약'으로 신청해 주세요.</p>
           </div>
         </aside>
       </div>
@@ -230,15 +370,19 @@
           </details>
           <details>
             <summary>샘플 의자를 먼저 써볼 수 있나요?</summary>
-            <p>가능합니다. 견적 문의 시 '샘플 체험'을 선택해 주시면 최대 2주 동안 샘플을 무상으로 보내드립니다.</p>
+            <p>가능합니다. 위 문의 유형에서 <a href="contact.html?type=sample">'샘플 체험'</a>을 선택해 신청해 주시면 최대 2주 동안 샘플을 무상으로 보내드립니다.</p>
+          </details>
+          <details>
+            <summary>공장 견학도 할 수 있나요?</summary>
+            <p>네. 전주 팔복동 쇼룸·공장에서 제품 체험과 생산 라인 견학을 할 수 있습니다. <a href="contact.html?type=visit">'방문 예약'</a>으로 원하는 날짜와 시간을 남겨주세요.</p>
           </details>
           <details>
             <summary>기존 의자 수거도 해주시나요?</summary>
-            <p>새 의자를 설치할 때 기존 의자를 함께 수거해 드립니다. 불용품 처리 절차가 필요한 기관은 문의 내용에 적어주세요.</p>
+            <p>새 의자를 설치할 때 기존 의자를 함께 수거해 드립니다. 불용품 처리 절차가 필요한 기관은 추가 내용에 적어주세요.</p>
           </details>
           <details>
             <summary>설치 후 고장이 나면 어떻게 하나요?</summary>
-            <p>프레임은 10년, 부품은 모델에 따라 1~3년 동안 무상으로 보증합니다. 전화나 이메일로 접수하시면 전국 어디든 방문해 수리합니다.</p>
+            <p>프레임은 10년, 부품은 모델에 따라 1~3년 동안 무상으로 보증합니다. <a href="contact.html?type=as">'A/S 접수'</a>를 남기시면 전국 어디든 방문해 수리합니다.</p>
           </details>
         </div>
       </div>

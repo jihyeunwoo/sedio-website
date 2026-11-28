@@ -149,7 +149,7 @@ function openModal(id) {
       <p>${p.description}</p>
       <ul class="feature-list">${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
       <dl class="spec-list">${specs}<dt>가격</dt><dd>${formatPrice(p.price)}부터</dd><dt>조달</dt><dd>나라장터 종합쇼핑몰 구매 가능</dd></dl>
-      <a href="contact.html?product=${p.id}" class="btn btn-primary">이 제품 견적 문의</a>
+      <a href="contact.html?type=quote&product=${p.id}" class="btn btn-primary">이 제품 견적 문의</a>
     </div>
   `;
 
