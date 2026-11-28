@@ -9,7 +9,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 | --- | --- | --- |
 | 메인 | `index.html` | ✅ 완료 |
 | 회사 소개 | `about.html` | ✅ 완료 |
-| 제품 소개 | `products.html` | ⬜ 예정 |
+| 제품 소개 | `products.html` | ✅ 완료 |
 | 문의하기 | `contact.html` | ⬜ 예정 |
 
 ## 폴더 구조
@@ -18,10 +18,12 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 .
 ├── index.html      # 메인 페이지
 ├── about.html      # 회사 소개
+├── products.html   # 제품 소개
 ├── css/
 │   └── style.css   # 공통 스타일 (색상 변수, 레이아웃, 반응형)
 └── js/
-    └── main.js     # 공통 스크립트 (모바일 메뉴, 스크롤 애니메이션)
+    ├── main.js     # 공통 스크립트 (모바일 메뉴, 스크롤 애니메이션)
+    └── products.js # 제품 데이터, 필터, 상세 모달
 ```
 
 ## 디자인 방향
@@ -39,6 +41,6 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 
 - [x] Day 1: 프로젝트 세팅, 공통 스타일, 메인 페이지
 - [x] Day 2: 회사 소개 페이지 (스토리, 핵심 가치, 연혁, 쇼룸 안내)
-- [ ] Day 3: 제품 소개 페이지
+- [x] Day 3: 제품 소개 페이지 (데이터 기반 렌더링, 카테고리 필터, 상세 모달, 비교표)
 - [ ] Day 4: 문의하기 페이지 (폼 + 유효성 검사)
 - [ ] Day 5: GitHub Pages 배포

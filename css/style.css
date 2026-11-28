@@ -89,6 +89,16 @@ p {
   padding: 0 var(--gutter);
 }
 
+/* 화면에는 안 보이지만 스크린리더는 읽는 텍스트 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---------- 버튼 ---------- */
 .btn {
   display: inline-flex;
@@ -549,6 +559,197 @@ p {
   color: var(--color-accent);
 }
 
+/* ---------- 제품 필터 ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.result-count {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+/* 버튼으로 만든 제품 카드 */
+button.product-card {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.product-card[hidden] {
+  display: none;
+}
+
+.product-info .price {
+  display: block;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+/* ---------- 제품 상세 모달 ---------- */
+.product-modal {
+  width: min(880px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: auto;
+}
+
+.product-modal::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.modal-visual {
+  background: var(--color-surface-alt);
+  display: grid;
+  place-items: center;
+  padding: 18%;
+  min-height: 320px;
+}
+
+.modal-content {
+  padding: 40px 36px;
+}
+
+.modal-content h2 {
+  font-size: 32px;
+  margin: 6px 0 12px;
+}
+
+.modal-content > p {
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+}
+
+/* sticky: 모달 안을 스크롤해도 닫기 버튼이 위에 붙어 있음 */
+.modal-close {
+  position: sticky;
+  top: 16px;
+  z-index: 1;
+  display: block;
+  margin: 16px 16px -56px auto; /* 오른쪽 정렬 + 아래 내용과 겹치게 */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.feature-list li::before {
+  content: "✓";
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.spec-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 20px;
+  margin: 0 0 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  font-size: 15px;
+}
+
+.spec-list dt {
+  color: var(--color-text-muted);
+}
+
+.spec-list dd {
+  margin: 0;
+}
+
+/* ---------- 비교표 ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 18px 24px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.compare-table thead th {
+  font-size: 18px;
+  background: var(--color-surface-alt);
+}
+
+.compare-table tbody th {
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.compare-table tr:last-child th,
+.compare-table tr:last-child td {
+  border-bottom: 0;
+}
+
 /* ---------- 스크롤 등장 애니메이션 ---------- */
 .reveal {
   opacity: 0;
@@ -590,6 +791,15 @@ p {
 
   .value-grid {
     grid-template-columns: 1fr;
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-visual {
+    min-height: 220px;
+    padding: 12%;
   }
 }
 
@@ -669,5 +879,9 @@ p {
 
   .timeline .year {
     font-size: 22px;
+  }
+
+  .modal-content {
+    padding: 28px 24px;
   }
 }
