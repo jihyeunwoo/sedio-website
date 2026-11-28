@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기관 견적 문의 | SEDIO</title>
+  <meta name="description" content="관공서, 학교, 공공기관 의자 납품 견적을 문의하세요. 영업일 기준 1일 이내에 견적서와 규격서를 보내드립니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 저장된 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
+  <script>
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">SEDIO</a>
+
+      <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <nav class="nav" id="site-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">회사 소개</a></li>
+          <li><a href="products.html">제품</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 페이지 상단 -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <span class="eyebrow">CONTACT</span>
+        <h1>기관 견적 문의</h1>
+        <p>아래 내용을 남겨주시면 영업일 기준 1일 이내에 담당자가 견적서와 제품 규격서를 보내드립니다.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="container contact-layout">
+
+        <!-- 견적 문의 폼 -->
+        <div>
+          <form class="form" id="quote-form" novalidate>
+            <!-- novalidate: 브라우저 기본 말풍선 대신 직접 만든 오류 메시지를 보여주기 위해 -->
+
+            <fieldset>
+              <legend>기관 정보</legend>
+              <div class="form-grid">
+                <div class="field full">
+                  <span class="field-label" id="org-type-label">기관 유형<span class="required" aria-hidden="true">*</span></span>
+                  <div class="chip-group" role="radiogroup" aria-labelledby="org-type-label">
+                    <label class="chip"><input type="radio" name="orgType" value="관공서·지자체" required><span>관공서·지자체</span></label>
+                    <label class="chip"><input type="radio" name="orgType" value="초·중·고등학교"><span>초·중·고등학교</span></label>
+                    <label class="chip"><input type="radio" name="orgType" value="대학교·연구기관"><span>대학교·연구기관</span></label>
+                    <label class="chip"><input type="radio" name="orgType" value="공기업·공공기관"><span>공기업·공공기관</span></label>
+                    <label class="chip"><input type="radio" name="orgType" value="기타"><span>기타</span></label>
+                  </div>
+                  <p class="error-msg" data-error-for="orgType"></p>
+                </div>
+
+                <div class="field full">
+                  <label for="orgName">기관명<span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="orgName" name="orgName" placeholder="예: 전주시 덕진구청, ○○초등학교" required maxlength="50" autocomplete="organization">
+                  <p class="error-msg" data-error-for="orgName"></p>
+                </div>
+
+                <div class="field">
+                  <label for="name">담당자명<span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" required maxlength="20" autocomplete="name">
+                  <p class="error-msg" data-error-for="name"></p>
+                </div>
+
+                <div class="field">
+                  <label for="dept">부서 / 직위</label>
+                  <input type="text" id="dept" name="dept" placeholder="예: 행정지원과 주무관" maxlength="40">
+                  <p class="error-msg" data-error-for="dept"></p>
+                </div>
+
+                <div class="field">
+                  <label for="phone">연락처<span class="required" aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" placeholder="063-000-0000" required inputmode="numeric" autocomplete="tel"
+                         pattern="0\d{1,2}-\d{3,4}-\d{4}">
+                  <p class="error-msg" data-error-for="phone"></p>
+                </div>
+
+                <div class="field">
+                  <label for="email">이메일<span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="견적서를 받을 주소" required autocomplete="email">
+                  <p class="error-msg" data-error-for="email"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>구매 계획</legend>
+              <div class="form-grid">
+                <div class="field full">
+                  <span class="field-label" id="products-label">관심 제품 <span class="hint">(여러 개 선택 가능)</span></span>
+                  <div class="chip-group" role="group" aria-labelledby="products-label">
+                    <label class="chip"><input type="checkbox" name="products" value="pro"><span>SEDIO Pro</span></label>
+                    <label class="chip"><input type="checkbox" name="products" value="air"><span>SEDIO Air</span></label>
+                    <label class="chip"><input type="checkbox" name="products" value="lite"><span>SEDIO Lite</span></label>
+                    <label class="chip"><input type="checkbox" name="products" value="executive"><span>SEDIO Executive</span></label>
+                    <label class="chip"><input type="checkbox" name="products" value="meet"><span>SEDIO Meet</span></label>
+                    <label class="chip"><input type="checkbox" name="products" value="stool"><span>SEDIO Perch</span></label>
+                    <label class="chip"><input type="checkbox" name="products" value="undecided"><span>추천받고 싶어요</span></label>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="quantity">필요 수량<span class="required" aria-hidden="true">*</span></label>
+                  <input type="number" id="quantity" name="quantity" min="1" max="10000" step="1" placeholder="예: 40" required inputmode="numeric">
+                  <p class="error-msg" data-error-for="quantity"></p>
+                </div>
+
+                <div class="field">
+                  <label for="deliveryDate">납품 희망일</label>
+                  <input type="date" id="deliveryDate" name="deliveryDate">
+                  <p class="hint">생산과 설치에 보통 2~3주가 걸립니다.</p>
+                  <p class="error-msg" data-error-for="deliveryDate"></p>
+                </div>
+
+                <div class="field">
+                  <label for="purchaseType">구매 방식</label>
+                  <select id="purchaseType" name="purchaseType">
+                    <option value="미정">아직 정하지 않았어요</option>
+                    <option value="나라장터 종합쇼핑몰">나라장터 종합쇼핑몰</option>
+                    <option value="수의계약">수의계약</option>
+                    <option value="입찰">입찰</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <span class="field-label" id="docs-label">요청 자료</span>
+                  <div class="chip-group" role="group" aria-labelledby="docs-label">
+                    <label class="chip"><input type="checkbox" name="docs" value="견적서" checked><span>견적서</span></label>
+                    <label class="chip"><input type="checkbox" name="docs" value="제품 규격서"><span>규격서</span></label>
+                    <label class="chip"><input type="checkbox" name="docs" value="인증서 사본"><span>인증서</span></label>
+                    <label class="chip"><input type="checkbox" name="docs" value="샘플 체험"><span>샘플 체험</span></label>
+                  </div>
+                </div>
+
+                <div class="field full">
+                  <label for="message">문의 내용</label>
+                  <textarea id="message" name="message" maxlength="1000"
+                            placeholder="설치 장소, 예산, 기존 의자 수거 필요 여부 등을 적어주시면 더 정확한 견적을 드릴 수 있습니다."></textarea>
+                  <p class="hint char-count" id="char-count" aria-live="polite">0 / 1000</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="consent">
+              <label>
+                <input type="checkbox" id="agree" name="agree" required>
+                개인정보 수집·이용에 동의합니다 (필수)
+              </label>
+              <details>
+                <summary>자세히 보기</summary>
+                <ul>
+                  <li>수집 항목: 기관명, 담당자명, 부서/직위, 연락처, 이메일</li>
+                  <li>이용 목적: 견적 회신 및 납품 상담</li>
+                  <li>보유 기간: 상담 종료 후 1년 (관련 법령에 따라 보관이 필요한 경우 해당 기간)</li>
+                  <li>동의를 거부할 수 있으나, 거부 시 견적 문의를 접수할 수 없습니다.</li>
+                </ul>
+              </details>
+              <p class="error-msg" data-error-for="agree"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">견적 문의 보내기</button>
+          </form>
+
+          <!-- 접수 완료 시 폼 대신 보여줄 화면 -->
+          <div class="form form-success" id="form-success" hidden tabindex="-1">
+            <div class="check" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+            </div>
+            <h2>문의가 접수되었습니다</h2>
+            <p id="success-detail"></p>
+            <p>영업일 기준 1일 이내에 입력하신 이메일로 견적서를 보내드립니다.</p>
+            <p style="margin-top: 32px"><a href="products.html" class="btn btn-outline">제품 더 둘러보기</a></p>
+          </div>
+        </div>
+
+        <!-- 오른쪽 안내 -->
+        <aside class="contact-aside">
+          <div class="aside-card">
+            <h2>전화 상담</h2>
+            <a href="tel:063-000-0000" class="big-tel">063-000-0000</a>
+            <p>평일 09:00 – 18:00 (점심 12:00 – 13:00)</p>
+          </div>
+          <div class="aside-card">
+            <h2>이메일</h2>
+            <p><a href="mailto:hello@sedio.example">hello@sedio.example</a></p>
+            <p>도면이나 공문 파일은 이메일로 보내주세요.</p>
+          </div>
+          <div class="aside-card">
+            <h2>본사·공장</h2>
+            <p>전북특별자치도 전주시 덕진구 팔복로 00</p>
+            <p>공장 견학과 샘플 체험은 사전 예약제로 운영합니다.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details>
+            <summary>나라장터에서 바로 구매할 수 있나요?</summary>
+            <p>네. SEDIO의 모든 제품은 조달청 나라장터 종합쇼핑몰에 등록되어 있습니다. 쇼핑몰에서 'SEDIO'로 검색하거나, 견적 문의를 남겨주시면 물품 식별번호를 안내해 드립니다.</p>
+          </details>
+          <details>
+            <summary>최소 주문 수량이 있나요?</summary>
+            <p>최소 수량 제한은 없습니다. 다만 10개 미만은 배송·설치비가 별도로 발생할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>샘플 의자를 먼저 써볼 수 있나요?</summary>
+            <p>가능합니다. 견적 문의 시 '샘플 체험'을 선택해 주시면 최대 2주 동안 샘플을 무상으로 보내드립니다.</p>
+          </details>
+          <details>
+            <summary>기존 의자 수거도 해주시나요?</summary>
+            <p>새 의자를 설치할 때 기존 의자를 함께 수거해 드립니다. 불용품 처리 절차가 필요한 기관은 문의 내용에 적어주세요.</p>
+          </details>
+          <details>
+            <summary>설치 후 고장이 나면 어떻게 하나요?</summary>
+            <p>프레임은 10년, 부품은 모델에 따라 1~3년 동안 무상으로 보증합니다. 전화나 이메일로 접수하시면 전국 어디든 방문해 수리합니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="logo">SEDIO</a>
+          <p>전북특별자치도 전주시 덕진구 팔복로 00, SEDIO 본사·공장</p>
+          <p>Tel. 063-000-0000 · hello@sedio.example</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="about.html">회사 소개</a></li>
+          <li><a href="products.html">제품</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+        </ul>
+      </div>
+      <p>&copy; <span id="year"></span> SEDIO. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
