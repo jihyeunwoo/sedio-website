@@ -31,8 +31,28 @@ document.querySelectorAll('.nav-list a').forEach((link) => {
   }
 });
 
-// 4. (삭제) 섹션마다 나타나던 스크롤 애니메이션은 없앴습니다.
-//    움직임은 메인 첫 화면의 치수선이 그려지는 한 장면에만 씁니다 (CSS 참고).
+// 4. 납품 분야 막대: 화면에 보이면 길이만큼 자라나게
+//    (장식이 아니라 숫자 비교를 보여주는 움직임이라 이것만 남김)
+const sectorLists = document.querySelectorAll('.sector-list');
+
+if ('IntersectionObserver' in window && sectorLists.length > 0) {
+  const barObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-drawn');
+          barObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  sectorLists.forEach((list) => {
+    list.classList.add('will-draw'); // JS가 동작할 때만 0에서 시작 (JS가 없으면 막대가 그대로 보임)
+    barObserver.observe(list);
+  });
+}
 
 // 5. 푸터 연도 자동 표시
 document.getElementById('year').textContent = new Date().getFullYear();

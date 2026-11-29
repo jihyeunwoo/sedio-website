@@ -7,7 +7,7 @@
   <meta name="description" content="SEDIO는 전주 자체 공장에서 생산한 인체공학 의자를 관공서, 학교, 공공기관에 납품합니다. 조달청 나라장터 등록 업체.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <!-- 저장된 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
   <script>
@@ -33,37 +33,50 @@
           <li><a href="products.html">제품</a></li>
           <li><a href="contact.html">문의하기</a></li>
         </ul>
+        <a href="contact.html?type=quote" class="btn btn-dark btn-sm header-cta">견적 요청</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 히어로: 규격서처럼 치수선을 그린 의자 사진 (이 사이트에서 유일하게 움직이는 요소) -->
+    <!-- 히어로: 왼쪽 문구 + 화면 끝까지 채운 사진(치수선) + 제품 표시 라벨 -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="hero-grid">
         <div class="hero-copy">
+          <p class="hero-kicker">공공기관·학교 사무용 의자 제조사</p>
           <h1>공공기관과 학교의 의자,<br>전주에서 직접 만듭니다</h1>
-          <p>SEDIO는 관공서, 학교, 공공기관에 들어가는 사무용 의자를 설계하고 생산합니다. 모든 제품은 조달청 나라장터에서 구매할 수 있습니다.</p>
+          <p class="hero-lead">SEDIO는 관공서, 학교, 공공기관에 들어가는 사무용 의자를 설계하고 생산합니다. 모든 제품은 조달청 나라장터에서 구매할 수 있습니다.</p>
           <div class="hero-actions">
-            <a href="contact.html" class="btn btn-primary">견적 요청하기</a>
-            <a href="products.html" class="btn btn-outline">제품 규격 보기</a>
+            <a href="contact.html?type=quote" class="btn btn-primary btn-lg">견적 요청하기</a>
+            <a href="products.html" class="btn btn-outline btn-lg">제품 규격 보기</a>
           </div>
         </div>
 
-        <figure class="spec-figure">
-          <div class="spec-photo">
-            <!-- 첫 화면 이미지는 바로 보여야 하므로 lazy 대신 fetchpriority="high" -->
-            <img src="images/hero.jpg" alt="원목 책상 앞에 놓인 흰색 메쉬 사무용 의자" width="1200" height="1800" fetchpriority="high">
-          </div>
+        <figure class="hero-media">
+          <!-- 첫 화면 이미지는 바로 보여야 하므로 lazy 대신 fetchpriority="high" -->
+          <img src="images/hero.jpg" alt="원목 책상 앞에 놓인 흰색 메쉬 사무용 의자" width="1200" height="1800" fetchpriority="high">
+
+          <!-- 도면 치수선 (사이트에서 저절로 움직이는 첫 장면) -->
           <span class="dim dim-height" aria-hidden="true"><span>H 1,180–1,280</span></span>
           <span class="dim dim-width" aria-hidden="true"><span>W 680</span></span>
-          <figcaption>SEDIO Pro(SP-100) 외형 치수, 단위 mm</figcaption>
+
+          <!-- 의자 밑에 붙는 제품 표시 라벨을 본뜬 카드 -->
+          <figcaption class="spec-label">
+            <span class="spec-label-head">제품 표시 라벨</span>
+            <strong>SEDIO Pro</strong>
+            <dl>
+              <dt>모델</dt><dd>SP-100</dd>
+              <dt>외형</dt><dd>680 × 650 × 1,180–1,280 mm</dd>
+              <dt>제조</dt><dd>SEDIO 전주공장</dd>
+              <dt>보증</dt><dd>프레임 10년</dd>
+            </dl>
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 조달 정보: 구매 담당자가 가장 먼저 확인하는 항목을 규격서 머리말처럼 -->
-    <section class="section section-tight">
+    <!-- 조달 정보: 짙은 남색 띠 (청사진) -->
+    <section class="band">
       <div class="container">
         <dl class="supplier-sheet">
           <div>
@@ -86,12 +99,71 @@
       </div>
     </section>
 
-    <!-- 납품 분야: 분야별 숫자 비교가 핵심이라 막대로 표시 -->
+    <!-- 대표 제품: 큰 카드 1개 + 작은 카드 2개 -->
     <section class="section">
       <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>기관에서 많이 찾는 모델</h2>
+            <p>사진을 누르면 규격과 가격을 볼 수 있습니다.</p>
+          </div>
+          <a href="products.html" class="text-link">제품 6종 모두 보기</a>
+        </div>
+
+        <div class="showcase">
+          <a href="products.html#air" class="showcase-card showcase-main">
+            <div class="showcase-img">
+              <img src="images/air.jpg" alt="SEDIO Air" width="1200" height="1503" loading="lazy">
+              <span class="badge">가장 많이 납품된 모델</span>
+            </div>
+            <div class="showcase-info">
+              <span class="model-code">SA-200</span>
+              <h3>SEDIO Air</h3>
+              <p>행정실과 교무실에서 가장 많이 쓰는 전면 메쉬 모델입니다. 가볍고 통풍이 잘 돼 여름에도 땀이 차지 않습니다.</p>
+              <dl class="product-meta">
+                <dt>크기</dt><dd>W 650 × D 620 × H 1000–1100 mm</dd>
+                <dt>가격</dt><dd>540,000원부터</dd>
+              </dl>
+            </div>
+          </a>
+
+          <a href="products.html#pro" class="showcase-card">
+            <div class="showcase-img">
+              <img src="images/pro.jpg" alt="SEDIO Pro" width="1200" height="1800" loading="lazy">
+            </div>
+            <div class="showcase-info">
+              <span class="model-code">SP-100</span>
+              <h3>SEDIO Pro</h3>
+              <p>민원실과 관리자 사무실을 위한 헤드레스트 모델</p>
+              <dl class="product-meta">
+                <dt>가격</dt><dd>890,000원부터</dd>
+              </dl>
+            </div>
+          </a>
+
+          <a href="products.html#lite" class="showcase-card">
+            <div class="showcase-img">
+              <img src="images/lite.jpg" alt="SEDIO Lite" width="1200" height="1600" loading="lazy">
+            </div>
+            <div class="showcase-info">
+              <span class="model-code">SL-300</span>
+              <h3>SEDIO Lite</h3>
+              <p>도서관과 컴퓨터실처럼 많은 수량이 필요한 곳에</p>
+              <dl class="product-meta">
+                <dt>가격</dt><dd>290,000원부터</dd>
+              </dl>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 납품 분야: 분야별 숫자 비교가 핵심이라 막대로 표시 -->
+    <section class="section">
+      <div class="container sector-layout">
         <div class="section-head">
-          <h2>어디에 납품했나요</h2>
-          <p>분야별 누적 납품 기관 수입니다.</p>
+          <h2>전국 1,200곳에<br>납품했습니다</h2>
+          <p>분야별 누적 납품 기관 수입니다. 학교와 관공서가 전체의 80%를 차지합니다.</p>
         </div>
 
         <ul class="sector-list">
@@ -124,51 +196,20 @@
       </div>
     </section>
 
-    <!-- 대표 제품 -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <h2>기관에서 많이 찾는 모델</h2>
-            <p>사진을 누르면 규격과 가격을 볼 수 있습니다.</p>
-          </div>
-          <a href="products.html" class="text-link">제품 6종 모두 보기</a>
+    <!-- 공장: 화면 전체 너비 사진 위에 글 -->
+    <section class="factory">
+      <img class="factory-bg" src="images/workshop.jpg" alt="" width="1200" height="800" loading="lazy">
+      <div class="container factory-inner">
+        <div class="factory-copy">
+          <h2>전주 팔복동 공장에서<br>하루 80개씩 만듭니다</h2>
+          <p>프레임 조립부터 메쉬 마감, 출고 검사까지 외주 없이 한 공장에서 합니다. 그래서 납기를 약속할 수 있고, 고장이 나면 만든 사람이 고칩니다.</p>
+          <a href="contact.html?type=visit" class="btn btn-light btn-lg">공장 견학 예약하기</a>
         </div>
-
-        <div class="product-grid">
-          <a href="products.html#pro" class="product-card">
-            <div class="product-thumb photo">
-              <img src="images/pro.jpg" alt="SEDIO Pro" width="1200" height="1800" loading="lazy">
-            </div>
-            <div class="product-info">
-              <span class="model-code">SP-100</span>
-              <h3>SEDIO Pro</h3>
-              <p>민원실과 관리자 사무실에 많이 쓰는 헤드레스트 모델</p>
-            </div>
-          </a>
-
-          <a href="products.html#air" class="product-card">
-            <div class="product-thumb photo">
-              <img src="images/air.jpg" alt="SEDIO Air" width="1200" height="1503" loading="lazy">
-            </div>
-            <div class="product-info">
-              <span class="model-code">SA-200</span>
-              <h3>SEDIO Air</h3>
-              <p>행정실과 교무실에서 가장 많이 쓰는 전면 메쉬 모델</p>
-            </div>
-          </a>
-
-          <a href="products.html#lite" class="product-card">
-            <div class="product-thumb photo">
-              <img src="images/lite.jpg" alt="SEDIO Lite" width="1200" height="1600" loading="lazy">
-            </div>
-            <div class="product-info">
-              <span class="model-code">SL-300</span>
-              <h3>SEDIO Lite</h3>
-              <p>도서관과 컴퓨터실처럼 많은 수량이 필요한 곳을 위한 모델</p>
-            </div>
-          </a>
-        </div>
+        <ul class="factory-facts">
+          <li><strong>직접 생산</strong><span>설계, 생산, 검사를 한 공장에서</span></li>
+          <li><strong>부품 단위 교체</strong><span>의자 전체를 버리지 않아도 됩니다</span></li>
+          <li><strong>전국 방문 수리</strong><span>보증 기간에는 무상으로</span></li>
+        </ul>
       </div>
     </section>
 
@@ -197,15 +238,17 @@
       </div>
     </section>
 
-    <!-- 마무리 안내 -->
+    <!-- 마무리 안내: 청사진 패널 -->
     <section class="section">
       <div class="container">
         <div class="closing">
-          <h2>도면이나 인원만 알려주셔도 견적을 드립니다</h2>
-          <p>견적서, 제품 규격서, 인증서 사본을 한 번에 보내드립니다. 영업일 기준 1일 이내에 회신합니다.</p>
-          <div class="hero-actions">
-            <a href="contact.html" class="btn btn-primary">견적 요청하기</a>
-            <a href="tel:063-000-0000" class="btn btn-outline">063-000-0000 전화하기</a>
+          <div>
+            <h2>도면이나 인원만 알려주셔도<br>견적을 드립니다</h2>
+            <p>견적서, 제품 규격서, 인증서 사본을 한 번에 보내드립니다. 영업일 기준 1일 이내에 회신합니다.</p>
+          </div>
+          <div class="closing-actions">
+            <a href="contact.html?type=quote" class="btn btn-light btn-lg">견적 요청하기</a>
+            <a href="tel:063-000-0000" class="btn btn-ghost btn-lg">063-000-0000 전화하기</a>
           </div>
         </div>
       </div>
@@ -215,19 +258,40 @@
   <!-- 푸터 -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
-        <div>
+      <div class="footer-grid">
+        <div class="footer-brand">
           <a href="index.html" class="logo">SEDIO</a>
-          <p>전북특별자치도 전주시 덕진구 팔복로 00, SEDIO 본사·공장</p>
-          <p>전화 063-000-0000<br>이메일 hello@sedio.example</p>
+          <p>공공기관과 학교의 의자를<br>전주에서 직접 만듭니다.</p>
         </div>
-        <ul class="footer-links">
-          <li><a href="about.html">회사 소개</a></li>
-          <li><a href="products.html">제품</a></li>
-          <li><a href="contact.html">문의하기</a></li>
-        </ul>
+
+        <div>
+          <h2 class="footer-title">회사 정보</h2>
+          <dl class="footer-info">
+            <dt>상호</dt><dd>주식회사 세디오</dd>
+            <dt>사업자등록번호</dt><dd>000-00-00000</dd>
+            <dt>주소</dt><dd>전북특별자치도 전주시 덕진구 팔복로 00</dd>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="footer-title">고객 지원</h2>
+          <a href="tel:063-000-0000" class="footer-tel">063-000-0000</a>
+          <p>평일 09:00 – 18:00<br>hello@sedio.example</p>
+        </div>
+
+        <div>
+          <h2 class="footer-title">바로가기</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">회사 소개</a></li>
+            <li><a href="products.html">제품</a></li>
+            <li><a href="contact.html?type=quote">견적 요청</a></li>
+            <li><a href="contact.html?type=visit">방문 예약</a></li>
+            <li><a href="contact.html?type=as">A/S 접수</a></li>
+          </ul>
+        </div>
       </div>
-      <p>&copy; <span id="year"></span> SEDIO. All rights reserved.</p>
+
+      <p class="footer-bottom">&copy; <span id="year"></span> SEDIO. 포트폴리오용으로 만든 가상 기업의 홈페이지입니다.</p>
     </div>
   </footer>
 
