@@ -31,26 +31,8 @@ document.querySelectorAll('.nav-list a').forEach((link) => {
   }
 });
 
-// 4. 화면에 들어온 요소를 부드럽게 등장시키기
-const revealTargets = document.querySelectorAll('.reveal');
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target); // 한 번 나타나면 감시 중단
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  revealTargets.forEach((el) => observer.observe(el));
-} else {
-  revealTargets.forEach((el) => el.classList.add('is-visible'));
-}
+// 4. (삭제) 섹션마다 나타나던 스크롤 애니메이션은 없앴습니다.
+//    움직임은 메인 첫 화면의 치수선이 그려지는 한 장면에만 씁니다 (CSS 참고).
 
 // 5. 푸터 연도 자동 표시
 document.getElementById('year').textContent = new Date().getFullYear();

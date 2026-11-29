@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>문의하기 | SEDIO</title>
-  <meta name="description" content="기관 견적 문의, 공장 견학·방문 예약, 샘플 체험 신청, A/S 접수를 한 곳에서 할 수 있습니다.">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <meta name="description" content="견적 요청, 공장 견학·방문 예약, 샘플 체험 신청, A/S 접수를 한 곳에서 할 수 있습니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <!-- 저장된 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
   <script>
@@ -38,14 +40,13 @@
   <main>
     <!-- 페이지 상단 -->
     <section class="page-hero">
-      <div class="container reveal">
-        <span class="eyebrow">CONTACT</span>
+      <div class="container">
         <h1>무엇을 도와드릴까요?</h1>
-        <p>견적 문의, 공장 견학·방문 예약, 샘플 체험, A/S까지 한 곳에서 접수합니다. 영업일 기준 1일 이내에 담당자가 연락드립니다.</p>
+        <p>견적 요청, 공장 견학·방문 예약, 샘플 체험, A/S까지 한 곳에서 접수합니다. 영업일 기준 1일 이내에 담당자가 연락드립니다.</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0">
+    <section class="section">
       <div class="container contact-layout">
 
         <!-- 문의 폼 -->
@@ -59,7 +60,7 @@
               <div class="type-tabs" role="radiogroup" aria-label="문의 유형">
                 <label class="type-tab">
                   <input type="radio" name="inquiryType" value="quote" checked>
-                  <span><strong>견적 문의</strong><small>구매 수량·예산 상담</small></span>
+                  <span><strong>견적 요청</strong><small>구매 수량·예산 상담</small></span>
                 </label>
                 <label class="type-tab">
                   <input type="radio" name="inquiryType" value="visit">
@@ -124,7 +125,7 @@
               </div>
             </fieldset>
 
-            <!-- 3-1. 견적 문의 -->
+            <!-- 3-1. 견적 요청 -->
             <fieldset data-type="quote">
               <legend>구매 계획</legend>
               <div class="form-grid">
@@ -316,7 +317,7 @@
               <p class="error-msg" data-error-for="agree"></p>
             </div>
 
-            <button type="submit" class="btn btn-primary" id="submit-button">견적 문의 보내기</button>
+            <button type="submit" class="btn btn-primary" id="submit-button">견적 요청 보내기</button>
           </form>
 
           <!-- 접수 완료 시 폼 대신 보여줄 화면 -->
@@ -355,14 +356,14 @@
     <!-- 자주 묻는 질문 -->
     <section class="section">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head">
           <h2>자주 묻는 질문</h2>
         </div>
 
-        <div class="faq reveal">
+        <div class="faq">
           <details>
             <summary>나라장터에서 바로 구매할 수 있나요?</summary>
-            <p>네. SEDIO의 모든 제품은 조달청 나라장터 종합쇼핑몰에 등록되어 있습니다. 쇼핑몰에서 'SEDIO'로 검색하거나, 견적 문의를 남겨주시면 물품 식별번호를 안내해 드립니다.</p>
+            <p>네. SEDIO의 모든 제품은 조달청 나라장터 종합쇼핑몰에 등록되어 있습니다. 쇼핑몰에서 'SEDIO'로 검색하거나, 견적을 요청해 주시면 물품 식별번호를 안내해 드립니다.</p>
           </details>
           <details>
             <summary>최소 주문 수량이 있나요?</summary>
@@ -396,7 +397,7 @@
         <div>
           <a href="index.html" class="logo">SEDIO</a>
           <p>전북특별자치도 전주시 덕진구 팔복로 00, SEDIO 본사·공장</p>
-          <p>Tel. 063-000-0000 · hello@sedio.example</p>
+          <p>전화 063-000-0000<br>이메일 hello@sedio.example</p>
         </div>
         <ul class="footer-links">
           <li><a href="about.html">회사 소개</a></li>

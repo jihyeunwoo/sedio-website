@@ -20,12 +20,12 @@ const messageBox = document.getElementById('message');
 // ---------- 1. 문의 유형별 설정 ----------
 const TYPES = {
   quote: {
-    label: '견적 문의',
-    title: '견적 문의가 접수되었습니다',
-    button: '견적 문의 보내기',
+    label: '견적 요청',
+    title: '견적 요청이 접수되었습니다',
+    button: '견적 요청 보내기',
     placeholder: '설치 장소, 예산, 기존 의자 수거 필요 여부 등을 적어주시면 더 정확한 견적을 드릴 수 있습니다.',
     next: '영업일 기준 1일 이내에 입력하신 이메일로 견적서를 보내드립니다.',
-    summary: (d) => `${d.get('orgName')} · ${Number(d.get('quantity')).toLocaleString('ko-KR')}개 견적 문의`,
+    summary: (d) => `${d.get('orgName')}, ${Number(d.get('quantity')).toLocaleString('ko-KR')}개 견적 요청`,
   },
   visit: {
     label: '방문 예약',
@@ -33,7 +33,7 @@ const TYPES = {
     button: '방문 예약 신청하기',
     placeholder: '주차가 필요한 차량 수, 특별히 보고 싶은 제품이나 공정이 있으면 적어주세요.',
     next: '담당자가 일정을 확인한 뒤 전화로 예약 확정 연락을 드립니다.',
-    summary: (d) => `${d.get('orgName')} · ${formatDate(d.get('visitDate'))} ${d.get('visitTime')} · ${d.get('visitors')}명 방문 예약`,
+    summary: (d) => `${d.get('orgName')}, ${formatDate(d.get('visitDate'))} ${d.get('visitTime')}에 ${d.get('visitors')}명 방문 예약`,
   },
   sample: {
     label: '샘플 체험',
@@ -41,7 +41,7 @@ const TYPES = {
     button: '샘플 체험 신청하기',
     placeholder: '샘플을 써볼 공간(예: 교무실, 민원실)과 사용 인원을 적어주세요.',
     next: '재고를 확인한 뒤 배송 일정을 이메일로 안내해 드립니다.',
-    summary: (d) => `${d.get('orgName')} · ${productName(d.get('sampleProduct'))} ${d.get('samplePeriod')} 체험 신청`,
+    summary: (d) => `${d.get('orgName')}, ${productName(d.get('sampleProduct'))} ${d.get('samplePeriod')} 체험 신청`,
   },
   as: {
     label: 'A/S 접수',
@@ -49,7 +49,7 @@ const TYPES = {
     button: 'A/S 접수하기',
     placeholder: '증상을 자세히 적어주시고, 가능하면 사진은 hello@sedio.example 로 보내주세요.',
     next: '영업일 기준 1일 이내에 방문 일정을 전화로 안내해 드립니다.',
-    summary: (d) => `${d.get('orgName')} · ${productName(d.get('asProduct'))} ${d.get('asCount')}개 A/S 접수`,
+    summary: (d) => `${d.get('orgName')}, ${productName(d.get('asProduct'))} ${d.get('asCount')}개 A/S 접수`,
   },
 };
 

@@ -21,6 +21,7 @@ const CATEGORY_LABELS = {
 const PRODUCTS = [
   {
     id: 'pro',
+    code: 'SP-100', // 규격서에 쓰는 모델 코드
     name: 'SEDIO Pro',
     tag: 'PREMIUM',
     category: 'mesh',
@@ -32,6 +33,7 @@ const PRODUCTS = [
   },
   {
     id: 'air',
+    code: 'SA-200', // 규격서에 쓰는 모델 코드
     name: 'SEDIO Air',
     tag: 'BEST',
     category: 'mesh',
@@ -43,6 +45,7 @@ const PRODUCTS = [
   },
   {
     id: 'lite',
+    code: 'SL-300', // 규격서에 쓰는 모델 코드
     name: 'SEDIO Lite',
     tag: 'ESSENTIAL',
     category: 'cushion',
@@ -54,6 +57,7 @@ const PRODUCTS = [
   },
   {
     id: 'executive',
+    code: 'SE-400', // 규격서에 쓰는 모델 코드
     name: 'SEDIO Executive',
     tag: 'NEW',
     category: 'cushion',
@@ -65,6 +69,7 @@ const PRODUCTS = [
   },
   {
     id: 'meet',
+    code: 'SM-500', // 규격서에 쓰는 모델 코드
     name: 'SEDIO Meet',
     tag: 'MEETING',
     category: 'meeting',
@@ -76,6 +81,7 @@ const PRODUCTS = [
   },
   {
     id: 'stool',
+    code: 'SS-600', // 규격서에 쓰는 모델 코드
     name: 'SEDIO Perch',
     tag: 'MEETING',
     category: 'meeting',
@@ -99,13 +105,16 @@ const formatPrice = (won) => `${won.toLocaleString('ko-KR')}원`;
 // ---------- 4. 카드 그리기 ----------
 function renderCards() {
   grid.innerHTML = PRODUCTS.map((p) => `
-    <button type="button" class="product-card reveal" data-id="${p.id}" data-category="${p.category}">
+    <button type="button" class="product-card" data-id="${p.id}" data-category="${p.category}">
       <div class="product-thumb photo">${chairImage(p)}</div>
       <div class="product-info">
-        <span class="tag">${p.tag} · ${CATEGORY_LABELS[p.category]}</span>
+        <span class="model-code">${p.code}</span>
         <h3>${p.name}</h3>
         <p>${p.summary}</p>
-        <span class="price">${formatPrice(p.price)}~</span>
+        <dl class="product-meta">
+          <dt>크기</dt><dd>${p.specs.크기}</dd>
+          <dt>가격</dt><dd>${formatPrice(p.price)}부터</dd>
+        </dl>
       </div>
     </button>
   `).join('');
@@ -144,12 +153,12 @@ function openModal(id) {
   modalContent.innerHTML = `
     <div class="modal-visual photo">${chairImage(p)}</div>
     <div class="modal-content">
-      <span class="eyebrow">${p.tag}</span>
+      <span class="model-code">${p.code} / ${CATEGORY_LABELS[p.category]}</span>
       <h2 id="modal-title">${p.name}</h2>
       <p>${p.description}</p>
       <ul class="feature-list">${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
       <dl class="spec-list">${specs}<dt>가격</dt><dd>${formatPrice(p.price)}부터</dd><dt>조달</dt><dd>나라장터 종합쇼핑몰 구매 가능</dd></dl>
-      <a href="contact.html?type=quote&product=${p.id}" class="btn btn-primary">이 제품 견적 문의</a>
+      <a href="contact.html?type=quote&product=${p.id}" class="btn btn-primary">이 제품 견적 요청하기</a>
     </div>
   `;
 
