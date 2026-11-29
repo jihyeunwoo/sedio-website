@@ -1,6 +1,6 @@
 // =========================================================
 // 문의 폼 스크립트
-// - 문의 유형(견적/방문/샘플/A/S)에 따라 입력 항목 바꾸기
+// - 문의 유형(견적/방문/A/S)에 따라 입력 항목 바꾸기
 // - 입력값 검사 (직접 만든 오류 메시지)
 // - 연락처 자동 하이픈, 글자 수 세기
 // - contact.html?type=visit&product=pro 처럼 들어오면 미리 선택
@@ -34,14 +34,6 @@ const TYPES = {
     placeholder: '주차가 필요한 차량 수, 특별히 보고 싶은 제품이나 공정이 있으면 적어주세요.',
     next: '담당자가 일정을 확인한 뒤 전화로 예약 확정 연락을 드립니다.',
     summary: (d) => `${d.get('orgName')}, ${formatDate(d.get('visitDate'))} ${d.get('visitTime')}에 ${d.get('visitors')}명 방문 예약`,
-  },
-  sample: {
-    label: '샘플 체험',
-    title: '샘플 체험 신청이 접수되었습니다',
-    button: '샘플 체험 신청하기',
-    placeholder: '샘플을 써볼 공간(예: 교무실, 민원실)과 사용 인원을 적어주세요.',
-    next: '재고를 확인한 뒤 배송 일정을 이메일로 안내해 드립니다.',
-    summary: (d) => `${d.get('orgName')}, ${productName(d.get('sampleProduct'))} ${d.get('samplePeriod')} 체험 신청`,
   },
   as: {
     label: 'A/S 접수',
@@ -129,8 +121,6 @@ const MESSAGES = {
     rangeOverflow: '30명 이하로 입력해 주세요. 단체 견학은 전화로 문의해 주세요.',
     stepMismatch: '정수로 입력해 주세요.',
   },
-  sampleProduct: { valueMissing: '체험할 제품을 선택해 주세요.' },
-  sampleAddress: { valueMissing: '샘플을 받으실 주소를 입력해 주세요.' },
   asProduct: { valueMissing: '제품을 선택해 주세요.' },
   asCount: {
     valueMissing: '수량을 입력해 주세요.',
@@ -267,7 +257,6 @@ const preselected = params.get('product');
 if (preselected && PRODUCT_NAMES[preselected]) {
   const box = form.querySelector(`input[name="products"][value="${preselected}"]`);
   if (box) box.checked = true;
-  document.getElementById('sampleProduct').value = preselected;
   document.getElementById('asProduct').value = preselected;
 }
 
