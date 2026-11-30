@@ -39,40 +39,23 @@
   </header>
 
   <main>
-    <!-- 히어로: 왼쪽 문구 + 화면 끝까지 채운 사진(치수선) + 제품 표시 라벨 -->
+    <!-- 히어로: 화면 가득 찬 사진 한 장 + 왼쪽 아래 제목 -->
     <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">공공기관·학교 사무용 의자 제조사</p>
-          <h1>공공기관과 학교의 의자,<br>전주에서 직접 만듭니다</h1>
+      <!-- 첫 화면 이미지는 바로 보여야 하므로 lazy 대신 fetchpriority="high" -->
+      <img class="hero-bg" src="images/office.jpg" alt="긴 원목 책상을 따라 검은색 메쉬 사무용 의자가 줄지어 놓인 사무 공간" width="2000" height="1125" fetchpriority="high">
+
+      <div class="container hero-content">
+        <h1>공공기관과 학교의 의자,<br>전주에서 직접 만듭니다</h1>
+        <div class="hero-side">
           <p class="hero-lead">SEDIO는 관공서, 학교, 공공기관에 들어가는 사무용 의자를 설계하고 생산합니다. 모든 제품은 조달청 나라장터에서 구매할 수 있습니다.</p>
           <div class="hero-actions">
-            <a href="contact.html?type=quote" class="btn btn-primary btn-lg">견적 요청하기</a>
-            <a href="products.html" class="btn btn-outline btn-lg">제품 규격 보기</a>
+            <a href="contact.html?type=quote" class="btn btn-light btn-lg">견적 요청하기</a>
+            <a href="products.html" class="btn btn-ghost btn-lg">제품 보기</a>
           </div>
         </div>
-
-        <figure class="hero-media">
-          <!-- 첫 화면 이미지는 바로 보여야 하므로 lazy 대신 fetchpriority="high" -->
-          <img src="images/hero.jpg" alt="원목 책상 앞에 놓인 흰색 메쉬 사무용 의자" width="1200" height="1800" fetchpriority="high">
-
-          <!-- 도면 치수선 (사이트에서 저절로 움직이는 첫 장면) -->
-          <span class="dim dim-height" aria-hidden="true"><span>H 1,180–1,280</span></span>
-          <span class="dim dim-width" aria-hidden="true"><span>W 680</span></span>
-
-          <!-- 의자 밑에 붙는 제품 표시 라벨을 본뜬 카드 -->
-          <figcaption class="spec-label">
-            <span class="spec-label-head">제품 표시 라벨</span>
-            <strong>SEDIO Pro</strong>
-            <dl>
-              <dt>모델</dt><dd>SP-100</dd>
-              <dt>외형</dt><dd>680 × 650 × 1,180–1,280 mm</dd>
-              <dt>제조</dt><dd>SEDIO 전주공장</dd>
-              <dt>보증</dt><dd>프레임 10년</dd>
-            </dl>
-          </figcaption>
-        </figure>
       </div>
+
+      <p class="hero-caption">공공기관 공유 업무 공간 설치 예시</p>
     </section>
 
     <!-- 조달 정보: 짙은 남색 띠 (청사진) -->

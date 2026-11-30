@@ -345,42 +345,69 @@ main > .section:last-child {
 }
 
 /* ---------- 메인 첫 화면 ----------
-   왼쪽 글은 컨테이너 안쪽에 맞추고, 오른쪽 사진은 화면 끝까지 채움 */
+   헤더 아래부터 화면 끝까지 사진 한 장으로 채우고, 제목은 왼쪽 아래에.
+   사진 전체를 어둡게 덮지 않고 글자가 놓이는 왼쪽 아래만 그라데이션으로 살짝 어둡게 함 */
 .hero {
-  --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(560px, calc(100svh - var(--header-h)), 960px);
+  padding: 120px 0 72px;
+  overflow: hidden;
+  color: #ffffff;
+  background: #1c2024; /* 사진이 늦게 뜰 때 보이는 바탕 */
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: min(calc(100vh - var(--header-h)), 800px);
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 72%;
+  animation: hero-zoom 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.hero-copy {
-  align-self: center;
-  padding: 72px 64px 96px var(--edge);
+/* 글자 뒤만 어둡게: 아래에서 위로, 왼쪽에서 오른쪽으로 옅어짐 */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(10 12 14 / 0.78) 0%, rgb(10 12 14 / 0.42) 32%, rgb(10 12 14 / 0) 62%),
+    linear-gradient(to right, rgb(10 12 14 / 0.35) 0%, rgb(10 12 14 / 0) 55%);
 }
 
-.hero-kicker {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin-bottom: 28px;
+.hero-content {
+  width: 100%;
+  animation: hero-text 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.hero-copy h1 {
-  /* 창 너비에 맞춰 커지는 제목: 988px에서 약 31px, 1440px에서 약 56px */
-  font-size: clamp(1.875rem, 5.5vw - 1.4375rem, 3.75rem);
-  line-height: 1.18;
-  letter-spacing: -0.045em;
+.hero-content h1 {
+  font-size: clamp(2.375rem, 4.8vw, 4.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
   margin-bottom: 32px;
+  text-wrap: balance;
+}
+
+/* 제목 아래 한 줄: 왼쪽 소개, 오른쪽 버튼 */
+.hero-side {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 48px;
 }
 
 .hero-lead {
-  font-size: var(--text-lg);
-  line-height: 1.7;
-  color: var(--color-text-muted);
-  max-width: 27em;
-  margin-bottom: 40px;
+  font-size: var(--text-md);
+  line-height: 1.75;
+  color: rgb(255 255 255 / 0.82);
+  max-width: 30em;
 }
 
 .hero-actions {
@@ -389,163 +416,27 @@ main > .section:last-child {
   gap: 12px;
 }
 
-/* 오른쪽 사진 */
-.hero-media {
-  position: relative;
-  margin: 0;
-  background: var(--color-surface-alt);
-}
-
-.hero-media > img {
+.hero-caption {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* 치수선: 사진 위에 흰 선 + 파란 라벨 */
-.dim {
-  position: absolute;
-  color: rgb(255 255 255 / 0.9);
-  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.3));
-}
-
-.dim::before,
-.dim::after {
-  content: "";
-  position: absolute;
-  background: currentColor;
-}
-
-.dim > span {
-  position: absolute;
-  padding: 2px 8px;
-  color: #ffffff;
+  right: var(--gutter);
+  bottom: 22px;
   font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.45);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  filter: none;
-  animation: fade-in 0.4s 1.2s both;
+  color: rgb(255 255 255 / 0.6);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
 }
 
-.dim-height {
-  top: 10%;
-  bottom: 12%;
-  right: 40px;
-  border-left: 1px solid currentColor;
-  transform-origin: top;
-  animation: draw-y 0.9s 0.2s cubic-bezier(0.6, 0, 0.2, 1) both;
+/* 첫 화면의 한 장면: 사진이 살짝 멀어지며 자리 잡고, 글자가 이어서 나타남 */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
 }
 
-.dim-height::before,
-.dim-height::after {
-  left: -6px;
-  width: 11px;
-  height: 1px;
-}
-
-.dim-height::before { top: 0; }
-.dim-height::after { bottom: 0; }
-
-.dim-height > span {
-  top: 50%;
-  right: 12px;
-  transform: translateY(-50%);
-}
-
-.dim-width {
-  left: 22%;
-  right: 96px;
-  bottom: 40px;
-  border-top: 1px solid currentColor;
-  transform-origin: left;
-  animation: draw-x 0.9s 0.5s cubic-bezier(0.6, 0, 0.2, 1) both;
-}
-
-.dim-width::before,
-.dim-width::after {
-  top: -6px;
-  width: 1px;
-  height: 11px;
-}
-
-.dim-width::before { left: 0; }
-.dim-width::after { right: 0; }
-
-.dim-width > span {
-  left: 50%;
-  top: 0;
-  transform: translate(-50%, -50%);
-}
-
-/* 제품 표시 라벨 카드: 사진 왼쪽 아래에 겹쳐 놓음 */
-.spec-label {
-  position: absolute;
-  left: -56px;
-  bottom: 96px;
-  width: 300px;
-  padding: 20px 22px 18px;
-  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
-  backdrop-filter: blur(16px) saturate(1.2);
-  color: var(--color-text);
-  border: 1px solid color-mix(in srgb, var(--color-surface) 60%, transparent);
-  border-radius: 14px;
-  box-shadow: 0 20px 50px rgb(0 0 0 / 0.12);
-  animation: label-in 0.6s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.spec-label-head {
-  display: block;
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.spec-label strong {
-  display: block;
-  font-size: var(--text-lg);
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.spec-label dl {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 4px 8px;
-  margin: 0;
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-}
-
-.spec-label dt {
-  color: var(--color-text-muted);
-}
-
-.spec-label dd {
-  margin: 0;
-  font-weight: 500;
-}
-
-@keyframes draw-y {
-  from { transform: scaleY(0); }
-}
-
-@keyframes draw-x {
-  from { transform: scaleX(0); }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-
-@keyframes label-in {
-  from { opacity: 0; transform: translateY(16px); }
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 /* ---------- 조달 정보: 종이 위에 얇은 선으로 나눈 네 칸 ---------- */
@@ -1986,10 +1877,6 @@ main + .site-footer {
 
 /* ---------- 반응형: 이번 개편 요소 ---------- */
 @media (max-width: 1100px) {
-  .hero-copy {
-    padding-right: 40px;
-  }
-
   /* 마무리 패널: 버튼을 글 아래로 */
   .closing,
   .cta {
@@ -2000,44 +1887,12 @@ main + .site-footer {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
-
-  .spec-label {
-    left: 24px;
-    bottom: 24px;
-  }
-
-  .dim-width {
-    left: 24px;
-    right: 80px;
-    bottom: auto;
-    top: 32px;
-  }
 }
 
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .hero-copy {
-    padding: 56px var(--edge) 48px;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(2rem, 6vw, 2.75rem);
-  }
-
-  /* 세로 사진이 너무 잘리지 않게 컨테이너 안에 정사각형으로 */
-  .hero-media {
-    margin: 0 var(--edge);
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-
-  .hero-media > img {
-    object-position: 60% 65%;
+  .hero {
+    min-height: clamp(520px, 78svh, 760px);
+    padding-bottom: 56px;
   }
 }
 
@@ -2080,59 +1935,36 @@ main + .site-footer {
     display: block;
   }
 
-  .hero-copy {
-    padding: 40px var(--gutter) 40px;
+  .hero-actions {
+    width: 100%;
   }
 
-  .hero-copy .btn-lg,
+  .hero-actions .btn-lg,
   .closing .btn-lg {
     flex: 1 1 100%;
   }
 
-  .hero-media {
-    aspect-ratio: 4 / 5;
+  /* 휴대폰: 세로로 긴 화면이라 아래쪽을 더 어둡게, 제목은 두 줄이 각각 한 줄에 */
+  .hero {
+    min-height: 82svh;
+    padding: 96px 0 40px;
   }
 
-  .dim-height {
-    right: 20px;
+  .hero-bg {
+    object-position: 64% 70%;
   }
 
-  .dim-width {
-    right: 56px;
+  .hero::after {
+    background: linear-gradient(to top, rgb(10 12 14 / 0.88) 0%, rgb(10 12 14 / 0.55) 45%, rgb(10 12 14 / 0.05) 75%);
   }
 
-  .spec-label {
-    left: 16px;
-    right: 16px;
-    width: auto;
-    bottom: 16px;
+  .hero-content h1 {
+    font-size: clamp(1.625rem, 7.4vw, 2.25rem);
+    margin-bottom: 20px;
   }
 
-  /* 휴대폰: 라벨을 사진 아래쪽 얇은 띠로 */
-  .spec-label {
-    padding: 12px 14px;
-  }
-
-  .spec-label-head {
-    display: none;
-  }
-
-  .spec-label strong {
-    font-size: var(--text-md);
-    margin-bottom: 6px;
-  }
-
-  .spec-label dl {
-    grid-template-columns: auto 1fr auto 1fr;
-  }
-
-  .spec-label dt:nth-of-type(2),
-  .spec-label dd:nth-of-type(2) {
-    display: none; /* 외형 치수는 사진의 치수선으로 보여주므로 생략 */
-  }
-
-  .dim-height {
-    bottom: 140px;
+  .hero-caption {
+    bottom: 12px;
   }
 
   .supplier-sheet {
