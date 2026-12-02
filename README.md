@@ -12,6 +12,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 | 회사 소개 | `about.html` | 브랜드 스토리, 핵심 가치, 연혁, 본사·공장 안내 |
 | 제품 소개 | `products.html` | 제품 6종, 카테고리 필터, 상세 모달, 비교표 |
 | 문의하기 | `contact.html` | 견적 요청·방문 예약·A/S 접수 폼, 자주 묻는 질문 |
+| 404 | `404.html` | 없는 주소로 들어왔을 때 보여주는 안내 페이지 |
 
 ## 디자인 방향: "제품 규격서"
 
@@ -32,6 +33,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 ├── about.html      # 회사 소개
 ├── products.html   # 제품 소개
 ├── contact.html    # 기관 견적 문의
+├── 404.html        # 없는 주소 안내 (GitHub Pages가 자동으로 사용)
 ├── images/         # 사진 (출처는 아래 '사진 출처' 참고)
 ├── css/
 │   └── style.css   # 공통 스타일 (색상 변수, 레이아웃, 반응형, 다크 모드)
@@ -97,4 +99,4 @@ SEDIO는 가상의 브랜드이며, 사진 속 의자는 실제 SEDIO 제품이 
 - [ ] 파비콘과 SNS 공유 미리보기(Open Graph) 이미지
 - [ ] 이미지 WebP 변환으로 로딩 속도 개선
 - [ ] 접근성 점검 (Lighthouse 점수 확인)
-- [ ] 404 페이지
+- [x] 404 페이지

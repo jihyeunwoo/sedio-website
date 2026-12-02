@@ -913,6 +913,107 @@ button.product-card {
   padding-top: 72px;
 }
 
+/* ---------- 404 페이지 ---------- */
+.notfound {
+  padding: 120px 0 var(--section-space);
+}
+
+.notfound-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 72px;
+  align-items: end;
+}
+
+/* 큰 숫자는 가늘게: 납품 실적 숫자와 같은 표현 */
+.notfound-code {
+  font-size: clamp(6rem, 16vw, 11rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.notfound h1 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-bottom: 16px;
+}
+
+.notfound-lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  max-width: 28em;
+  margin-bottom: 16px;
+}
+
+.notfound-path {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 36px;
+  overflow-wrap: anywhere;
+}
+
+.notfound-path code {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+}
+
+.notfound-links h2 {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.notfound-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-text);
+}
+
+.notfound-links a {
+  display: grid;
+  gap: 2px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notfound-links strong {
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.notfound-links span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.notfound-links a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 900px) {
+  .notfound {
+    padding-top: 72px;
+  }
+
+  .notfound-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+
 /* ---------- 좌우 분할 (텍스트 + 사진) ---------- */
 .split {
   display: grid;
