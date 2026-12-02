@@ -76,6 +76,17 @@ SEDIO는 가상의 브랜드이며, 사진 속 의자는 실제 SEDIO 제품이 
 | `images/stool.jpg` | SEDIO Perch | [unsplash.com/photos/82RA0IXM7LM](https://unsplash.com/photos/82RA0IXM7LM) |
 | `images/workshop.jpg` | 회사 소개 스토리 | [unsplash.com/photos/96-ZnaO4NfI](https://unsplash.com/photos/96-ZnaO4NfI) |
 
+## 캐시 갱신 (중요)
+
+GitHub Pages는 브라우저에게 파일을 10분 동안 다시 쓰라고 알려줍니다. 그래서 CSS나 JS를 고친 뒤 바로 접속하면 **예전 파일이 섞여** 화면이 깨져 보일 수 있습니다.
+이를 막기 위해 모든 페이지에서 CSS와 JS 주소 뒤에 버전을 붙였습니다.
+
+```html
+<link rel="stylesheet" href="css/style.css?v=20261202">
+```
+
+CSS나 JS를 수정해서 배포할 때는 이 숫자를 **그날 날짜로 바꿔 주세요** (모든 HTML 파일). 주소가 바뀌면 브라우저가 새 파일로 받아옵니다.
+
 ## 로컬에서 보기
 
 `index.html`을 브라우저로 열면 됩니다.
