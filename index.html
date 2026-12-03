@@ -8,35 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261202">
+  <link rel="stylesheet" href="css/style.css?v=20261203">
   <!-- 저장된 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
   <script>
     try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
   </script>
+  <!-- 공통 헤더·푸터 (<site-header>, <site-footer>를 실제 내용으로 바꿈) -->
+  <script src="js/layout.js?v=20261203"></script>
 </head>
 <body>
 
   <!-- 헤더 -->
-  <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="logo">SEDIO</a>
-
-      <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
-      </button>
-
-      <nav class="nav" id="site-nav">
-        <ul class="nav-list">
-          <li><a href="about.html">회사 소개</a></li>
-          <li><a href="products.html">제품</a></li>
-          <li><a href="contact.html">문의하기</a></li>
-        </ul>
-        <a href="contact.html?type=quote" class="btn btn-dark btn-sm header-cta">견적 요청</a>
-      </nav>
-    </div>
-  </header>
+  <site-header></site-header>
 
   <main>
     <!-- 히어로: 화면 가득 찬 사진 한 장 + 왼쪽 아래 제목 -->
@@ -239,45 +222,8 @@
   </main>
 
   <!-- 푸터 -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="logo">SEDIO</a>
-          <p>공공기관과 학교의 의자를<br>전주에서 직접 만듭니다.</p>
-        </div>
+  <site-footer></site-footer>
 
-        <div>
-          <h2 class="footer-title">회사 정보</h2>
-          <dl class="footer-info">
-            <dt>상호</dt><dd>주식회사 세디오</dd>
-            <dt>사업자등록번호</dt><dd>000-00-00000</dd>
-            <dt>주소</dt><dd>전북특별자치도 전주시 덕진구 팔복로 00</dd>
-          </dl>
-        </div>
-
-        <div>
-          <h2 class="footer-title">고객 지원</h2>
-          <a href="tel:063-000-0000" class="footer-tel">063-000-0000</a>
-          <p>평일 09:00 – 18:00<br>hello@sedio.example</p>
-        </div>
-
-        <div>
-          <h2 class="footer-title">바로가기</h2>
-          <ul class="footer-links">
-            <li><a href="about.html">회사 소개</a></li>
-            <li><a href="products.html">제품</a></li>
-            <li><a href="contact.html?type=quote">견적 요청</a></li>
-            <li><a href="contact.html?type=visit">방문 예약</a></li>
-            <li><a href="contact.html?type=as">A/S 접수</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="footer-bottom">&copy; <span id="year"></span> SEDIO. 포트폴리오용으로 만든 가상 기업의 홈페이지입니다.</p>
-    </div>
-  </footer>
-
-  <script src="js/main.js?v=20261202"></script>
+  <script src="js/main.js?v=20261203"></script>
 </body>
 </html>

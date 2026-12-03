@@ -38,6 +38,7 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 ├── css/
 │   └── style.css   # 공통 스타일 (색상 변수, 레이아웃, 반응형, 다크 모드)
 └── js/
+    ├── layout.js   # 공통 헤더·푸터 (모든 페이지가 이 파일 하나를 씀)
     ├── main.js     # 공통: 모바일 메뉴, 현재 메뉴 표시, 라이트/다크 전환
     ├── products.js # 제품 데이터, 필터, 상세 모달
     └── contact.js  # 문의 폼 입력값 검사, 제품 미리 선택
@@ -59,6 +60,15 @@ HTML, CSS, JavaScript만으로 만들고 GitHub Pages로 배포하는 것을 목
 GitHub Pages는 서버가 없어서 폼 내용을 직접 받을 수 없습니다.
 지금은 `js/contact.js`의 `FORM_ENDPOINT`가 비어 있어 **데모 모드**(접수 완료 화면만 표시)로 동작합니다.
 [Formspree](https://formspree.io) 같은 폼 서비스에서 주소를 받아 `FORM_ENDPOINT`에 넣으면 실제 메일로 받을 수 있습니다.
+
+### 헤더와 푸터 고치기
+
+메뉴, 연락처, 회사 정보는 `js/layout.js` 한 파일에만 있습니다. 각 HTML에는 아래 두 태그만 있고, 이 파일이 페이지를 읽는 순간 실제 헤더와 푸터로 바꿔 넣습니다(커스텀 엘리먼트).
+
+```html
+<site-header></site-header>
+<site-footer></site-footer>
+```
 
 ## 사진 출처
 
@@ -82,7 +92,7 @@ GitHub Pages는 브라우저에게 파일을 10분 동안 다시 쓰라고 알�
 이를 막기 위해 모든 페이지에서 CSS와 JS 주소 뒤에 버전을 붙였습니다.
 
 ```html
-<link rel="stylesheet" href="css/style.css?v=20261202">
+<link rel="stylesheet" href="css/style.css?v=20261203">
 ```
 
 CSS나 JS를 수정해서 배포할 때는 이 숫자를 **그날 날짜로 바꿔 주세요** (모든 HTML 파일). 주소가 바뀌면 브라우저가 새 파일로 받아옵니다.
@@ -102,11 +112,11 @@ CSS나 JS를 수정해서 배포할 때는 이 숫자를 **그날 날짜로 바�
 
 전체 페이지는 완성했고, 이제부터는 매일 조금씩 개선합니다.
 
-- [ ] GitHub Pages 배포
+- [x] GitHub Pages 배포 → https://jihyeunwoo.github.io/sedio-website/
 - [ ] Formspree 연결로 문의 폼 실제 전송
 - [ ] 회사 소개의 지도 자리에 실제 지도 넣기
 - [ ] Executive 모델에 어울리는 하이백 의자 사진으로 교체
-- [ ] 헤더·푸터 중복 코드 정리 (JS로 공통 삽입)
+- [x] 헤더·푸터 중복 코드 정리 (`js/layout.js` 한 곳에서 관리)
 - [ ] 파비콘과 SNS 공유 미리보기(Open Graph) 이미지
 - [ ] 이미지 WebP 변환으로 로딩 속도 개선
 - [ ] 접근성 점검 (Lighthouse 점수 확인)
