@@ -81,7 +81,7 @@ SEDIO는 가상의 브랜드이며, 사진 속 의자는 실제 SEDIO 제품이 
 | `images/pro.jpg` | SEDIO Pro | [unsplash.com/photos/7mfNpV5eJH0](https://unsplash.com/photos/7mfNpV5eJH0) |
 | `images/air.jpg` | SEDIO Air | [unsplash.com/photos/144LTaRYmo8](https://unsplash.com/photos/144LTaRYmo8) |
 | `images/lite.jpg` | SEDIO Lite | [unsplash.com/photos/3d4sSUChunA](https://unsplash.com/photos/3d4sSUChunA) |
-| `images/executive.jpg` | SEDIO Executive | [unsplash.com/photos/Pvse_0mSm6Y](https://unsplash.com/photos/Pvse_0mSm6Y) |
+| `images/executive.jpg` | SEDIO Executive | [unsplash.com/photos/znrDHyqHpSI](https://unsplash.com/photos/znrDHyqHpSI) |
 | `images/meet.jpg` | SEDIO Meet | [unsplash.com/photos/3neSwyntbQ8](https://unsplash.com/photos/3neSwyntbQ8) |
 | `images/stool.jpg` | SEDIO Perch | [unsplash.com/photos/82RA0IXM7LM](https://unsplash.com/photos/82RA0IXM7LM) |
 | `images/workshop.jpg` | 회사 소개 스토리 | [unsplash.com/photos/96-ZnaO4NfI](https://unsplash.com/photos/96-ZnaO4NfI) |
@@ -115,7 +115,7 @@ CSS나 JS를 수정해서 배포할 때는 이 숫자를 **그날 날짜로 바�
 - [x] GitHub Pages 배포 → https://jihyeunwoo.github.io/sedio-website/
 - [ ] Formspree 연결로 문의 폼 실제 전송
 - [ ] 회사 소개의 지도 자리에 실제 지도 넣기
-- [ ] Executive 모델에 어울리는 하이백 의자 사진으로 교체
+- [x] Executive 모델에 어울리는 하이백 가죽 의자 사진으로 교체
 - [x] 헤더·푸터 중복 코드 정리 (`js/layout.js` 한 곳에서 관리)
 - [ ] 파비콘과 SNS 공유 미리보기(Open Graph) 이미지
 - [ ] 이미지 WebP 변환으로 로딩 속도 개선

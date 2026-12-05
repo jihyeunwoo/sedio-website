@@ -6,8 +6,10 @@
 
 // ---------- 1. 제품 사진 ----------
 // 사진 파일 이름은 제품 id와 같게 맞춤 (images/pro.jpg, images/air.jpg ...)
+// imageFocus가 있으면 정사각형으로 잘릴 때 그 위치를 중심으로 보여줌 (예: '78% 60%')
 function chairImage(p) {
-  return `<img src="images/${p.id}.jpg" alt="${p.name}" loading="lazy">`;
+  const focus = p.imageFocus ? ` style="object-position: ${p.imageFocus}"` : '';
+  return `<img src="images/${p.id}.jpg" alt="${p.imageAlt || p.name}" loading="lazy"${focus}>`;
 }
 
 // ---------- 2. 제품 데이터 ----------
@@ -59,6 +61,8 @@ const PRODUCTS = [
     id: 'executive',
     code: 'SE-400', // 규격서에 쓰는 모델 코드
     name: 'SEDIO Executive',
+    imageFocus: '80% 62%', // 가로 사진이라 오른쪽 앞 의자가 가운데 오도록
+    imageAlt: '원목 회의 테이블을 따라 놓인 갈색 가죽 하이백 의자',
     tag: 'NEW',
     category: 'cushion',
     price: 1290000,
